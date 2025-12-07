@@ -1,6 +1,6 @@
 FROM node:18-slim
 
-Instalar dependências do sistema para o Chromium
+# Instalar dependências do sistema para o Chromium
 RUN apt-get update && apt-get install -y \
     wget \
     ca-certificates \
@@ -28,23 +28,23 @@ RUN apt-get update && apt-get install -y \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
-Criar diretório de trabalho
+# Criar diretório de trabalho
 WORKDIR /app
 
-Copiar arquivos de dependências
+# Copiar arquivos de dependências
 COPY package*.json ./
 
-Instalar dependências
+# Instalar dependências
 RUN npm install --production
 
-Copiar código da aplicação
+# Copiar código da aplicação
 COPY . .
 
-Criar diretório para tokens do WPPConnect
+# Criar diretório para tokens do WPPConnect
 RUN mkdir -p /app/tokens
 
-Expor porta
+# Expor porta
 EXPOSE 3000
 
-Comando para iniciar
+# Comando para iniciar
 CMD ["npm", "start"]
